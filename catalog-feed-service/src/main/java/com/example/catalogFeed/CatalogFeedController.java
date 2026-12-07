@@ -24,7 +24,7 @@ public class CatalogFeedController {
     }
 
     @GetMapping(value = "/feed", produces = "application/x-ndjson")
-    public ResponseEntity<StreamingResponseBody> getNDJsonFeedStream(@RequestParam(defaultValue = "155000") int count) {
+    public ResponseEntity<StreamingResponseBody> getNDJsonFeedStream(@RequestParam(defaultValue = "1500000") int count) {
         StreamingResponseBody responseBody = outputStream -> {
             ObjectWriter objectWriter = objectMapper.writer().withRootValueSeparator("\n");
             try (SequenceWriter sequenceWriter = objectWriter.writeValues(outputStream)) {
@@ -38,7 +38,7 @@ public class CatalogFeedController {
                             "Retail Catalog listing for " + brand + " " + productType + " (Model #" + i + ")",
                             1499L + ((i * 37L) % 25000L), i % 350));
 
-                    if (i % 2_500 == 0) {
+                    if (i % 25_000 == 0) {
                         sequenceWriter.flush();
                     }
 

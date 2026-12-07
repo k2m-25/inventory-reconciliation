@@ -137,3 +137,17 @@ https://github.com/k2m-25/inventory-reconciliation
 
 
 
+Command: 
+
+curl -X POST 'http://localhost:8082/api/inventory/sync/naive?count=1000'
+
+curl --fail-with-body --show-error \
+-X POST 'http://localhost:8082/api/inventory/sync/naive?count=150000000&chunkSize=2500'
+curl --fail-with-body --show-error \
+'http://localhost:8082/api/inventory/count'
+
+
+curl -X POST 'http://localhost:8082/api/inventory/sync/streamed?count=1000&chunkSize=2500'
+
+curl 'http://localhost:8082/api/inventory/count'
+
